@@ -122,6 +122,11 @@ jobs:
           [ -f "$LR/bin/macos-arm64/processor" ] && cp "$LR/bin/macos-arm64/processor" stage/chromascope.lrdevplugin/bin/macos-arm64/
           [ -f "$LR/bin/macos-x64/processor" ] && cp "$LR/bin/macos-x64/processor" stage/chromascope.lrdevplugin/bin/macos-x64/
 
+          # upload-artifact drops file modes. Without the executable bit Lightroom
+          # cannot run the processor and the scope stays blank (#22).
+          chmod +x stage/chromascope.lrdevplugin/bin/macos-arm64/processor
+          chmod +x stage/chromascope.lrdevplugin/bin/macos-x64/processor
+
           (cd stage && zip -r ../dist/Chromascope-Lightroom-macOS.zip chromascope.lrdevplugin/)
           rm -rf stage/chromascope.lrdevplugin
 
